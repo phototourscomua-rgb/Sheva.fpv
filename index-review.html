@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sheva.fpv | FPV Pilot &amp; Aerial Cinematography Scotland</title>
+<meta name="description" content="Professional FPV drone pilot and aerial cinematographer based in Scotland. Cinematic indoor, outdoor and long-range drone filming. Available worldwide.">
+<meta name="theme-color" content="#080A0D">
+<meta name="color-scheme" content="dark">
+
+<!-- Canonical URL: uncomment when the domain is live -->
+<!--
+<link rel="canonical" href="https://shevafpv.com/">
+<meta property="og:url" content="https://shevafpv.com/">
+-->
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Sheva.fpv">
+<meta property="og:title" content="Sheva.fpv | FPV Pilot &amp; Aerial Cinematography Scotland">
+<meta property="og:description" content="Cinematic indoor, outdoor and long-range FPV drone filming. Scotland-based, filming worldwide.">
+
+<!-- Social preview image (1200x630 JPG), used by Telegram, WhatsApp and Google -->
+<meta property="og:image" content="https://walrus-app-4gae8.ondigitalocean.app/assets/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sheva.fpv, FPV aerial cinematography in Scotland">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon: built-in inline SVG -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080A0D'/%3E%3Cg fill='none' stroke='%23BFE3F2' stroke-width='4'%3E%3Ccircle cx='19' cy='19' r='9'/%3E%3Ccircle cx='45' cy='19' r='9'/%3E%3Ccircle cx='19' cy='45' r='9'/%3E%3Ccircle cx='45' cy='45' r='9'/%3E%3Cpath d='M25 25l14 14M39 25L25 39'/%3E%3C/g%3E%3C/svg%3E">
+
+<style>
+/* ---------- Fonts: Inter and Manrope (SIL Open Font License), Latin subset, embedded ---------- */
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(data:font/woff2;base64,[BASE64 14940 chars OMITTED FOR REVIEW, see index.html]) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(data:font/woff2;base64,[BASE64 15192 chars OMITTED FOR REVIEW, see index.html]) format("woff2"); }
+@font-face { font-family: Manrope; font-weight: 500 700; font-display: swap; src: url(data:font/woff2;base64,[BASE64 17648 chars OMITTED FOR REVIEW, see index.html]) format("woff2"); }
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #080A0D;
+  --graphite: #11151B;
+  --panel: rgba(17, 21, 27, .72);
+  --line: rgba(255, 255, 255, .12);
+  --line-soft: rgba(255, 255, 255, .06);
+  --line-ice: rgba(191, 227, 242, .35);
+  --ink: #F5F5F2;
+  --soft: #C9D0D7;
+  --muted: #A1A9B3;
+  --ice: #BFE3F2;
+  --action: #A7C3D3;
+  --action-hover: #BCD6E4;
+
+  --font-head: Manrope, "Segoe UI", system-ui, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Type scale */
+  --t-xs: .8125rem;                                    /* badges */
+  --t-sm: .875rem;                                     /* captions, metadata, footer */
+  --t-base: 1rem;                                      /* body, buttons, lists */
+  --t-md: 1.125rem;                                    /* role, H4 */
+  --t-lg: clamp(1.125rem, 5vw, 1.25rem);               /* H3 */
+  --t-xl: clamp(1.5rem, 1.35rem + .75vw, 1.875rem);    /* H2 */
+  --t-display: clamp(2.75rem, 13vw, 4rem);             /* H1 */
+  --lh-tight: 1.2;
+  --lh-snug: 1.4;
+  --lh-body: 1.55;
+
+  --s-0: .375rem;
+  --s-1: .5rem;
+  --s-2: .75rem;
+  --s-3: 1rem;
+  --s-4: 1.5rem;
+  --s-5: 2rem;
+  --s-6: 4rem;
+  --section: clamp(4rem, 3.4rem + 2.6vw, 5rem);
+  --control: 3.5rem; /* shared height of buttons and link rows */
+  --touch: 2.75rem;  /* minimum touch target */
+
+  --r-xs: 6px;
+  --r-s: 8px;
+  --r-m: 14px;
+  --r-l: 22px;
+
+  --shadow-m: 0 8px 24px rgba(0, 0, 0, .28);
+  --shadow-l: 0 24px 50px rgba(0, 0, 0, .5);
+
+  --fast: 160ms;
+  --slow: 520ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  --column: 31.25rem; /* 500px */
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--t-base)/var(--lh-body) var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  position: relative; isolation: isolate;
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+ul { list-style: none; }
+h1, h2, h3, h4 { font-family: var(--font-head); line-height: var(--lh-tight); text-wrap: balance; }
+h2 { font-size: var(--t-xl); font-weight: 600; letter-spacing: -.02em; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+.skip-link {
+  position: absolute; left: var(--s-3); top: -5rem; z-index: 10;
+  padding: var(--s-2) var(--s-3); border-radius: var(--r-m);
+  background: var(--ink); color: var(--bg); font-weight: 500;
+}
+.skip-link:focus { top: var(--s-3); }
+.nowrap { white-space: nowrap; }
+.sprite { position: absolute; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon { width: 1.25rem; height: 1.25rem; flex: none; }
+.column { width: min(100% - 2.5rem, var(--column)); margin-inline: auto; }
+
+/* ---------- Atmosphere: soft blue light below the hero, glow at the end ---------- */
+main {
+  background:
+    radial-gradient(48rem 28rem at 0% 48%, rgba(56, 83, 106, .26), transparent 70%),
+    radial-gradient(48rem 30rem at 100% 63%, rgba(56, 83, 106, .24), transparent 70%);
+}
+.horizon {
+  position: absolute; inset: auto 0 0; z-index: -1; height: 38rem; pointer-events: none;
+  background: linear-gradient(transparent, #0E151E 24%, #16222F 44%, #243648 66%, #17232F 82%, var(--bg));
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; isolation: isolate;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.hero__media { position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0A0F16 10%, #1B2A38 44%, #344D61 55%, #4A6981 62%, #54758D 68%, #4A6880 74%, #34495D 81%, #1C2935 90%, var(--bg)); }
+.hero__media > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__media video { object-fit: cover; }
+/* Dissolve the artwork into the page so there is no edge above the showreel */
+.hero__media > svg, .hero__media video {
+  -webkit-mask-image: linear-gradient(#000 58%, rgba(0, 0, 0, .55) 76%, transparent 95%);
+  mask-image: linear-gradient(#000 58%, rgba(0, 0, 0, .55) 76%, transparent 95%);
+}
+/* Keep the ridgeline clear of the booking button */
+.hero__media > svg {
+  transform: translateY(11%);
+  -webkit-mask-image: linear-gradient(#000 70%, rgba(0, 0, 0, .6) 80%, transparent 89%);
+  mask-image: linear-gradient(#000 70%, rgba(0, 0, 0, .6) 80%, transparent 89%);
+}
+/* Some browsers force controls on when JavaScript is off */
+.hero__media video::-webkit-media-controls { display: none !important; }
+.hero__shade {
+  background:
+    radial-gradient(120% 60% at 50% 32%, rgba(8, 10, 13, .55), transparent 70%),
+    linear-gradient(rgba(8, 10, 13, .5), rgba(8, 10, 13, .12) 60%, rgba(8, 10, 13, .2) 74%, rgba(8, 10, 13, .6) 88%, var(--bg));
+}
+.hero__content {
+  margin-block: auto;
+  padding-block: max(var(--s-5), env(safe-area-inset-top)) clamp(5rem, 20svh, 12rem);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.avatar {
+  position: relative; width: clamp(10rem, 46vw, 12rem); aspect-ratio: 1; flex: none; border-radius: 50%;
+  border: 1px solid rgba(191, 227, 242, .75);
+  box-shadow: 0 0 0 5px rgba(191, 227, 242, .07), 0 0 28px rgba(191, 227, 242, .22);
+  display: grid; place-items: center; overflow: hidden;
+  background: var(--graphite);
+  font: 600 2rem var(--font-head); color: var(--ice);
+}
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; font-size: 0; color: transparent; }
+h1 { margin-top: var(--s-4); font-size: var(--t-display); font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+.role { margin-top: var(--s-2); font: 500 var(--t-md)/var(--lh-snug) var(--font-head); color: var(--ink); }
+.facts { margin-top: var(--s-3); display: grid; gap: var(--s-0); justify-items: center; font-size: var(--t-sm); color: var(--soft); }
+.facts li { display: flex; align-items: center; gap: var(--s-1); }
+.facts .icon { width: 1rem; height: 1rem; color: var(--ice); }
+
+.cta {
+  margin-top: var(--s-5);
+  display: inline-flex; align-items: center; justify-content: center; gap: .625rem;
+  width: 100%; min-height: var(--control); padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-m);
+  background: var(--action); color: var(--bg);
+  font: 600 var(--t-base)/var(--lh-tight) var(--font-head);
+  box-shadow: var(--shadow-m);
+  transition: background var(--fast), transform var(--fast);
+}
+.cta:active { transform: scale(.975); }
+
+/* ---------- Sections ---------- */
+section { padding-top: var(--section); }
+.lead { margin-top: var(--s-2); color: var(--muted); max-width: 46ch; text-wrap: balance; }
+
+/* ---------- Showreel ---------- */
+.reel {
+  position: relative; display: block; margin-top: var(--s-4);
+  aspect-ratio: 16 / 9; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r-l);
+  background: linear-gradient(#152130, #38536A 70%, #121A23);
+  box-shadow: var(--shadow-l);
+}
+.reel__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--slow) var(--ease); }
+.reel__shade { position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(8, 10, 13, .85)); }
+.reel__play {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 4rem; height: 4rem; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, .5);
+  background: rgba(8, 10, 13, .45);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: background var(--fast), color var(--fast), scale var(--fast);
+}
+.reel__play svg { width: 1.5rem; height: 1.5rem; margin-left: 3px; }
+.reel:active .reel__play { scale: .94; }
+
+/* ---------- Social ---------- */
+.social { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+.social li { flex: 1 1 9rem; }
+.social a {
+  display: flex; align-items: center; gap: var(--s-2);
+  min-height: var(--control); padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-m); border: 1px solid var(--line);
+  background: var(--panel);
+  font: 600 var(--t-base)/var(--lh-tight) var(--font-head);
+  transition: border-color var(--fast), background var(--fast), transform var(--fast);
+}
+.social a:active { transform: scale(.98); }
+.social .social__primary { flex-basis: 100%; }
+.social .social__primary a {
+  min-height: var(--control); border-color: transparent;
+  background:
+    linear-gradient(105deg, #1B1723, #12171F 60%) padding-box,
+    linear-gradient(105deg, #C79BD6, #E39AA8 35%, #E8C29B 55%, rgba(191, 227, 242, .35)) border-box;
+}
+.social__primary .icon { width: 1.5rem; height: 1.5rem; }
+.social__label { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s-1); }
+.social__primary small { font: 400 var(--t-base)/var(--lh-tight) var(--font-body); color: var(--muted); }
+.social__primary .arrow { margin-left: auto; width: 1.125rem; color: var(--muted); }
+
+/* ---------- Fleet ---------- */
+.class { margin-top: var(--s-5); border-top: 1px solid var(--line); padding-top: var(--s-3); }
+.class__title { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-lg); font-weight: 600; letter-spacing: -.01em; color: var(--ice); }
+.class__title svg { width: 2.5rem; height: 2.5rem; flex: none; }
+.craft li { padding-block: var(--s-3); }
+.craft li + li { border-top: 1px solid var(--line-soft); }
+.craft__head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
+.craft h4 { font-size: var(--t-md); font-weight: 700; letter-spacing: -.01em; }
+.craft .maker { margin-right: .15em; font-size: var(--t-base); font-weight: 500; letter-spacing: .01em; color: var(--muted); }
+.badge {
+  flex: none; padding: .125rem .5rem; border-radius: var(--r-xs);
+  border: 1px solid var(--line-ice);
+  font: 500 var(--t-xs)/1.5 var(--font-head); color: var(--ice);
+}
+.craft p { margin-top: .25rem; line-height: var(--lh-snug); color: var(--muted); }
+.craft .camera { display: flex; flex-wrap: wrap; column-gap: var(--s-2); color: var(--ink); font-size: var(--t-sm); font-weight: 500; }
+.camera span + span { color: var(--muted); font-weight: 400; }
+
+/* ---------- Deliverables ---------- */
+.formats { margin-top: var(--s-4); }
+.formats li { display: flex; align-items: center; gap: var(--s-2); padding-block: var(--s-3); line-height: var(--lh-snug); border-top: 1px solid var(--line); }
+.formats__icon { flex: none; width: 1.5rem; display: grid; place-items: center; }
+.ratio { display: inline-block; border: 1.5px solid var(--ice); border-radius: 2px; }
+.ratio--wide { width: 1.125rem; height: .65rem; }
+.ratio--tall { width: .65rem; height: 1.125rem; }
+.ratio-icon { width: 1.125rem; height: 1.125rem; flex: none; color: var(--ice); }
+.ratio--log { width: 1.125rem; height: .65rem; background: linear-gradient(90deg, transparent, var(--ice)); }
+
+/* ---------- Contact ---------- */
+.contact-box {
+  margin-top: var(--s-4); min-height: var(--control); padding: .3125rem .3125rem .3125rem var(--s-3);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);
+  border: 1px solid var(--line); border-radius: var(--r-m);
+  background: var(--panel);
+  box-shadow: var(--shadow-m);
+}
+.email { min-width: 0; min-height: var(--touch); display: flex; align-items: center; overflow-wrap: anywhere; font-weight: 500; font-size: clamp(var(--t-sm), 4vw, var(--t-base)); }
+.copy {
+  flex: none; display: inline-flex; align-items: center; gap: var(--s-0);
+  min-width: var(--touch); min-height: var(--touch); padding-inline: var(--s-2);
+  border: 1px solid var(--line); border-radius: var(--r-s); font-size: var(--t-sm);
+  transition: background var(--fast), transform var(--fast);
+}
+.copy:active { transform: scale(.95); }
+/* Narrow phones: icon-only button keeps the address on one line */
+@media (max-width: 25.5rem) {
+  .copy { justify-content: center; padding-inline: 0; }
+  .copy__text { display: none; }
+}
+.contact .cta { margin-top: var(--s-2); }
+
+footer { padding-block: 8rem calc(var(--s-4) + env(safe-area-inset-bottom)); text-align: center; font-size: var(--t-sm); color: var(--soft); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--s-4) + env(safe-area-inset-bottom)); z-index: 20;
+  translate: -50% .75rem; opacity: 0; pointer-events: none;
+  width: max-content; max-width: calc(100% - 2rem); padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-m); background: var(--ink); color: var(--bg);
+  font-size: var(--t-base); line-height: var(--lh-snug); font-weight: 500; text-align: center;
+  transition: opacity var(--fast), translate var(--fast);
+}
+.toast.is-visible { opacity: 1; translate: -50% 0; }
+
+/* ---------- Showreel modal ---------- */
+.modal {
+  margin: auto; width: min(100% - 1.5rem, 68rem, 177.78svh - 15rem); max-width: none; max-height: none;
+  padding: var(--s-2); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-l);
+  background: rgba(17, 21, 27, .92);
+}
+.modal::backdrop { background: rgba(4, 5, 7, .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.modal[open] { animation: modal-in var(--slow) var(--ease); }
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+.modal__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); padding: 0 0 var(--s-2) var(--s-1); }
+.modal__bar h2 { font-size: var(--t-base); letter-spacing: 0; }
+.modal__close { width: 2.75rem; height: 2.75rem; flex: none; display: grid; place-items: center; border-radius: var(--r-s); border: 1px solid var(--line); }
+.modal__frame { position: relative; container-type: inline-size; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r-m); overflow: hidden; }
+.modal__frame iframe, .modal__frame video { width: 100%; height: 100%; border: 0; object-fit: contain; }
+/* A dark page forces a white canvas behind light embeds; matching schemes keeps it transparent */
+.modal__frame iframe { color-scheme: light; }
+.reel-end {
+  position: absolute; inset: 0; padding-inline: 7cqw;
+  display: flex; align-items: center; justify-content: space-between; gap: 5cqw;
+  background: linear-gradient(150deg, var(--bg), #16222F 55%, #243648);
+  animation: fade-in var(--slow) var(--ease);
+}
+@keyframes fade-in { from { opacity: 0; } }
+.reel-end img { width: 26cqw; aspect-ratio: 1; flex: none; border-radius: 50%; border: 1px solid var(--line-ice); object-fit: cover; }
+.reel-end__name { font: 700 clamp(1.625rem, 9.5cqw, 5.5rem)/1 var(--font-head); letter-spacing: -.045em; }
+.reel-end__role { margin-top: clamp(.375rem, 1.6cqw, 1rem); font: 500 clamp(var(--t-xs), 2.9cqw, 1.625rem)/1.3 var(--font-head); color: var(--soft); text-wrap: balance; }
+.reel-end__again {
+  margin-top: clamp(.5rem, 3.4cqw, 2rem); display: inline-flex; align-items: center; gap: var(--s-1);
+  min-height: var(--touch); padding-inline: var(--s-3);
+  border: 1px solid var(--line-ice); border-radius: var(--r-m);
+  font: 600 var(--t-sm)/var(--lh-tight) var(--font-head);
+  transition: background var(--fast), transform var(--fast);
+}
+.reel-end__again:active { transform: scale(.975); }
+.modal__out { display: inline-flex; align-items: center; min-height: var(--touch); padding-inline: var(--s-1); font-size: var(--t-sm); color: var(--ice); text-decoration: underline; text-underline-offset: 3px; }
+.modal-open { overflow: hidden; }
+
+/* ---------- Hover (pointer devices only) ---------- */
+@media (hover: hover) {
+  .cta:hover { background: var(--action-hover); }
+  .social a:hover { border-color: rgba(191, 227, 242, .5); transform: translateY(-2px); }
+  .social .social__primary a:hover { border-color: transparent; filter: brightness(1.18); }
+  .reel[href]:hover .reel__art { transform: scale(1.04); }
+  .reel[href]:hover .reel__play { background: var(--ink); color: var(--bg); }
+  .copy:hover, .modal__close:hover, .reel-end__again:hover { background: rgba(255, 255, 255, .09); }
+  .email:hover { color: var(--ice); }
+}
+
+/* Portrait phones: a shorter hero lets the showreel show at the fold */
+@media (max-width: 47.99rem) and (orientation: portrait) {
+  .hero { min-height: 92vh; min-height: 92svh; }
+  #work { padding-top: var(--s-3); }
+}
+/* Very narrow phones: keep the role and buttons on one line */
+@media (max-width: 22rem) {
+  .role { font-size: var(--t-base); }
+  .cta { padding-inline: var(--s-2); }
+}
+
+/* Wide screens: the ridgeline sits lower so it never meets the button */
+@media (min-aspect-ratio: 5/4) and (min-height: 34.0625rem) {
+  .hero__media > svg {
+    transform: translateY(20%);
+    -webkit-mask-image: linear-gradient(#000 62%, rgba(0, 0, 0, .55) 72%, transparent 80%);
+    mask-image: linear-gradient(#000 62%, rgba(0, 0, 0, .55) 72%, transparent 80%);
+  }
+}
+
+/* Large monitors: enlarge the whole column so it keeps the laptop proportions */
+@media (min-width: 100rem) and (min-height: 52rem) { .column { zoom: 1.35; } }
+@media (min-width: 150rem) and (min-height: 75rem) { .column { zoom: 1.8; } }
+
+/* Short landscape phones: let the hero grow naturally */
+@media (max-height: 34rem) and (orientation: landscape) {
+  .hero__content { padding-block: var(--s-3) var(--s-6); }
+  .avatar { width: 6rem; }
+  .hero__media > svg { transform: translateY(30%); }
+  h1 { margin-top: var(--s-2); font-size: 2.75rem; }
+  .role, .facts { margin-top: var(--s-1); }
+  .facts { display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--s-4); }
+  .cta { margin-top: var(--s-3); min-height: 3rem; padding-block: var(--s-2); }
+}
+
+/* ---------- Scroll reveal (class is added by JS only) ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .hero__media video { display: none; }
+  .social a:hover, .reel:hover .reel__art { transform: none; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Sheva.fpv",
+  "description": "FPV drone pilot and aerial cinematographer. Cinematic indoor, outdoor and long-range drone filming.",
+  "telephone": "+447435714799",
+  "email": "yuriyshevchenko@ukr.net",
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "Scotland",
+    "addressCountry": "GB"
+  },
+  "areaServed": "Worldwide",
+  "sameAs": [
+    "https://www.instagram.com/sheva.fpv"
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#work">Skip to showreel</a>
+
+<!-- Shared icons and the built-in Highland illustration (used when no video or poster is available) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 20.5l1.2-4.3A8.6 8.6 0 1 1 8 19.400z"/><path fill="currentColor" d="M9 7.500c.3 0 .6 0 .8.6l.8 1.800c.1.3 0 .5-.2.800l-.5.600c.8 1.6 2 2.700 3.600 3.400l.6-.800c.2-.3.500-.3.8-.2l1.800.9c.3.2.4.3.3.7-.2 1-1.2 1.800-2.200 1.800-3.3 0-7.400-4-7.400-7.100 0-1 .8-1.700 1.6-1.700z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.3" cy="6.700" r="1.100" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path fill="currentColor" stroke="none" d="M10 9l5.500 3-5.500 3z"/></symbol>
+
+  <!-- Stylised Highland glen: layered ridges, loch and mist -->
+  <symbol id="highlands" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice">
+    <path fill="#34506A" d="M0 452 12 447 24 442 36 441 48 439 59 436 71 432 83 431 95 428 106 429 116 430 127 434 138 439 148 444 159 446 169 449 180 448 191 448 201 446 212 444 222 441 233 433 244 427 254 422 265 420 273 423 281 427 289 425 298 426 306 431 314 434 322 434 330 434 339 434 349 431 358 428 368 425 377 425 386 421 396 420 405 416 413 415 421 417 429 420 438 424 446 425 454 423 462 427 470 430 479 430 489 426 498 423 508 421 517 418 526 418 536 420 545 422 556 425 566 426 577 430 588 435 598 436 609 440 619 443 630 448 641 445 651 438 662 437 672 435 683 429 694 426 704 421 715 418 726 420 736 424 747 426 758 432 768 435 779 437 789 435 800 436V600H0z"/>
+    <path fill="none" stroke="#9DBBD0" stroke-opacity=".35" stroke-width="1.2" d="M0 452 12 447 24 442 36 441 48 439 59 436 71 432 83 431 95 428 106 429 116 430 127 434 138 439 148 444 159 446 169 449 180 448 191 448 201 446 212 444 222 441 233 433 244 427 254 422 265 420 273 423 281 427 289 425 298 426 306 431 314 434 322 434 330 434 339 434 349 431 358 428 368 425 377 425 386 421 396 420 405 416 413 415 421 417 429 420 438 424 446 425 454 423 462 427 470 430 479 430 489 426 498 423 508 421 517 418 526 418 536 420 545 422 556 425 566 426 577 430 588 435 598 436 609 440 619 443 630 448 641 445 651 438 662 437 672 435 683 429 694 426 704 421 715 418 726 420 736 424 747 426 758 432 768 435 779 437 789 435 800 436"/>
+    <path fill="#263C50" d="M0 470 15 468 30 467 45 467 60 465 75 462 90 459 105 458 120 458 134 458 148 461 161 463 175 467 189 472 202 476 216 476 230 478 241 477 252 475 264 471 275 468 286 466 298 465 309 467 320 466 332 471 345 475 358 478 370 479 382 481 395 481 408 482 420 486 432 480 445 477 458 474 470 469 482 469 495 468 508 464 520 462 535 464 550 468 565 472 580 473 595 475 610 474 625 476 640 480 660 479 680 475 700 470 720 463 740 460 760 457 780 456 800 456V600H0z"/>
+    <path fill="#A9C4D6" opacity=".1" d="M0 492c140-22 250 14 400-4s270-20 400-2v26c-150-12-270 18-420 14S130 505 0 530z"/>
+    <path fill="#182736" d="M0 412 12 413 24 416 36 413 48 414 59 417 71 423 83 426 95 430 107 428 119 430 131 431 142 435 154 438 166 442 178 450 190 456 201 460 211 467 222 469 232 473 243 473 254 470 264 474 275 474 284 476 292 477 301 482 310 485 319 491 328 496 336 499 345 506 356 509 366 517 377 516 388 521 398 525 409 525 419 528 430 528 441 529 452 526 464 525 475 528 486 532 498 536 509 536 520 536V600H0z"/>
+    <path fill="#14212E" d="M280 540 293 542 306 543 319 542 332 539 346 537 359 537 372 534 385 530 394 527 402 524 411 517 420 514 429 514 438 512 446 511 455 505 464 507 472 506 481 505 490 500 499 494 508 488 516 484 525 478 536 474 548 469 559 463 570 457 581 459 592 458 604 453 615 452 626 453 638 451 649 445 660 444 671 441 682 438 694 436 705 434 717 431 729 431 741 427 752 422 764 419 776 415 788 409 800 402V600H280z"/>
+    <path fill="#2F485E" d="M180 548c90-12 170-16 240-16s150 6 220 18c-60 12-150 18-240 16s-160-8-220-18z"/>
+    <path stroke="#A9C4D6" stroke-opacity=".3" stroke-width="1.2" d="M345 542h90M300 551h60M440 555h95"/>
+    <path fill="#0A1017" d="M0 600v-62c70-6 130 2 185 12s130 20 215 20 150-12 225-20 120-12 175-8v58z"/>
+  </symbol>
+</svg>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero__media" aria-hidden="true">
+      <svg><use href="#highlands" width="100%" height="100%"/></svg>
+
+      <!-- Background video: set data-src to an MP4 file. Empty shows the built-in illustration -->
+      <!-- Poster image for the background video -->
+      <!-- data-src: main video. data-src-mobile: lighter video for phones (optional) -->
+      <video id="bg-video" autoplay muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture
+             data-src=""
+             data-src-mobile=""></video>
+
+      <div class="hero__shade"></div>
+    </div>
+
+    <div class="hero__content column">
+      <div class="avatar">
+        <span aria-hidden="true">S</span>
+        <!-- Profile photo is embedded; a file path can be used instead -->
+        <img id="avatar" src="data:image/webp;base64,[BASE64 19308 chars OMITTED FOR REVIEW, see index.html]" width="112" height="112" alt="Portrait of Sheva wearing FPV goggles" decoding="async">
+      </div>
+
+      <h1>Sheva.fpv</h1>
+      <p class="role">FPV Pilot &amp; Aerial Cinematographer</p>
+
+      <ul class="facts">
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M12 21s7-5.700 7-11.500a7 7 0 0 0-14 0C5 15.300 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+          Scotland-based, filming worldwide
+        </li>
+        <!-- CAA registration and insurance line: remove when no longer valid -->
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M12 3l7 3v5.500c0 4.500-3 7.800-7 9.500-4-1.700-7-5-7-9.500V6z"/><path d="M8.800 12l2.200 2.200 4.200-4.400"/></svg>
+          UK CAA Registered &amp; Insured
+        </li>
+      </ul>
+
+      <!-- WhatsApp booking link (same number as in the Contact section) -->
+      <a class="cta" href="https://wa.me/447435714799" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        Book a Flight · WhatsApp<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ================= SHOWREEL ================= -->
+  <section id="work" class="column" aria-labelledby="work-title">
+    <h2 id="work-title">Showreel</h2>
+
+    <!-- Showreel link: YouTube or Vimeo URL, or a local MP4 file -->
+    <a class="reel" id="reel" href="https://youtu.be/SBAsgGa-Zw0" target="_blank" rel="noopener noreferrer" aria-label="Play showreel">
+      <!-- Showreel cover image (embedded) -->
+      <img class="reel__art" alt="" width="1120" height="630" decoding="async" src="data:image/webp;base64,[BASE64 87944 chars OMITTED FOR REVIEW, see index.html]">
+      <span class="reel__shade" aria-hidden="true"></span>
+      <span class="reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.500l13 7.500-13 7.500z"/></svg></span>
+    </a>
+  </section>
+
+  <!-- ================= SOCIAL ================= -->
+  <section class="column" aria-labelledby="social-title">
+    <h2 id="social-title">Follow the Flights</h2>
+    <ul class="social">
+      <li class="social__primary">
+        <a href="https://www.instagram.com/sheva.fpv" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+          <span class="social__label">Instagram <small>@sheva.fpv</small><span class="sr-only"> (opens in a new tab)</span></span>
+          <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </li>
+      <!-- YouTube channel: set CONFIG.youtubeUrl in the script to show this button -->
+      <li id="youtube-item" hidden>
+        <a id="youtube-link">
+          <svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg> YouTube
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= FLEET ================= -->
+  <section class="column" aria-labelledby="fleet-title">
+    <h2 id="fleet-title">My Fleet &amp; Gear</h2>
+    <p class="lead">Purpose-built FPV platforms for cinematic filming, commercial productions and <span class="nowrap">long-range</span> exploration.</p>
+
+    <div class="class">
+      <h3 class="class__title">
+        <!-- Icon: ducted cinewhoop, seen from above -->
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.400" aria-hidden="true"><circle cx="11" cy="11" r="7.500"/><circle cx="29" cy="11" r="7.500"/><circle cx="11" cy="29" r="7.500"/><circle cx="29" cy="29" r="7.500"/><rect x="16" y="16" width="8" height="8" rx="2"/></svg>
+        Indoor &amp; Micro Cinewhoops
+      </h3>
+      <ul class="craft">
+        <li>
+          <div class="craft__head"><h4><span class="maker">BETAFPV</span> Pavo20</h4><span class="badge">DJI O3</span></div>
+          <p>Ultralight, for tight indoor spaces.</p>
+        </li>
+        <li>
+          <div class="craft__head"><h4><span class="maker">BETAFPV</span> Pavo20 Pro</h4><span class="badge">DJI O4</span></div>
+          <p>Compact, with newer digital video.</p>
+        </li>
+        <li>
+          <div class="craft__head"><h4><span class="maker">GEPRC</span> CineLog35</h4><span class="badge">DJI O4</span></div>
+          <p>Smooth indoor and outdoor flights.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="class">
+      <h3 class="class__title">
+        <!-- Icon: power loop flight path -->
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 32c12 0 27-4 27-15 0-6-4-11-10-11S10 11 10 17c0 11 12 15 27 15"/><path d="M33 28.5l4 3.5-4 3.5"/></svg>
+        Freestyle &amp; Action
+      </h3>
+      <ul class="craft">
+        <li>
+          <div class="craft__head"><h4><span class="maker">GEPRC</span> Mark5</h4><span class="badge">DJI O3</span></div>
+          <p class="camera"><span>GoPro HERO12 Black</span><span>GoPro Labs • GP-Log</span></p>
+          <p>Dynamic freestyle and action shots.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="class">
+      <h3 class="class__title">
+        <!-- Icon: mountain peaks -->
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 31L15 9.500l6.500 11L26.500 13 37 31z"/><path d="M11 16.700l2.800 2.300 2.200-2.300 2.500 1.700M23.700 17.200l2.300 1.600 1.600-1.600 1.9.9"/></svg>
+        Long-Range &amp; Mountains
+      </h3>
+      <ul class="craft">
+        <li>
+          <div class="craft__head"><h4><span class="maker">GEPRC</span> MOZ7 V2</h4><span class="badge">DJI O4</span></div>
+          <p class="camera"><span>GoPro HERO13 Black</span><span>GoPro Labs • GP-Log</span></p>
+          <p>Long-range flights over mountains.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= DELIVERABLES ================= -->
+  <section class="column" aria-labelledby="formats-title">
+    <h2 id="formats-title">Filming Formats &amp; Deliverables</h2>
+    <ul class="formats">
+      <li><span class="formats__icon"><i class="ratio ratio--wide" aria-hidden="true"></i></span>16:9 Commercial Cinematography</li>
+      <li><span class="formats__icon"><i class="ratio ratio--tall" aria-hidden="true"></i></span>9:16 Reels / Social Media</li>
+      <li><span class="formats__icon"><i class="ratio ratio--log" aria-hidden="true"></i></span>GP-Log / Ready for Colour Grading</li>
+      <li><span class="formats__icon"><svg class="ratio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg></span>Editing &amp; Colour Grading on Request</li>
+    </ul>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="column contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Plan Your Shoot</h2>
+    <p class="lead">Send the location, dates and format you need.</p>
+    <div class="contact-box">
+      <!-- Email link and visible address -->
+      <a class="email" id="email" href="mailto:yuriyshevchenko@ukr.net">yuriyshevchenko@<wbr>ukr.net</a>
+      <button class="copy" id="copy-email" type="button" aria-label="Copy email address" hidden>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M15 5.500A2 2 0 0 0 13 4H6a2 2 0 0 0-2 2v7a2 2 0 0 0 1.500 2"/></svg>
+        <span class="copy__text">Copy</span>
+      </button>
+    </div>
+    <a class="cta" href="https://wa.me/447435714799" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      Book a Flight · WhatsApp<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </section>
+</main>
+
+<div class="horizon" aria-hidden="true"></div>
+
+<footer class="column">
+  <p>© <span id="year">2026</span> Sheva.fpv. All rights reserved.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="modal" id="modal" aria-labelledby="modal-title">
+  <div class="modal__bar">
+    <h2 id="modal-title">Showreel</h2>
+    <button class="modal__close" id="modal-close" type="button" aria-label="Close showreel">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="modal__frame" id="modal-frame">
+    <!-- Shown when the showreel finishes -->
+    <div class="reel-end" id="reel-end" hidden>
+      <div>
+        <p class="reel-end__name">Sheva.fpv</p>
+        <p class="reel-end__role">FPV Pilot &amp; Aerial Cinematographer</p>
+        <button class="reel-end__again" id="reel-again" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900L4 8.500M4 4v4.500h4.500"/></svg>
+          Watch Again
+        </button>
+      </div>
+      <img id="reel-end-photo" alt="">
+    </div>
+  </div>
+  <a class="modal__out" id="modal-out">Open in a new tab</a>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     CONFIGURATION — edit external links here
+     ============================================================ */
+  var CONFIG = {
+    // YouTube channel URL; an empty string hides the button
+    youtubeUrl: ""
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* Returns a URL object only for valid https links */
+  function parseUrl(value) {
+    try {
+      var url = new URL(value);
+      return url.protocol === "https:" ? url : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function openInNewTab(link, href) {
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+
+  // Keep the copyright year current
+  $("year").textContent = Math.max(2026, new Date().getFullYear());
+
+  /* ---------- Profile photo: show the monogram if the file is missing ---------- */
+  var avatar = $("avatar");
+  function hideAvatar() { avatar.hidden = true; }
+  avatar.addEventListener("error", hideAvatar);
+  if (avatar.complete && !avatar.naturalWidth) hideAvatar();
+
+  /* ---------- Background video: loaded only when it is appropriate ---------- */
+  var video = $("bg-video");
+  var saveData = navigator.connection && navigator.connection.saveData;
+  var heroVisible = true;
+
+  function syncVideo() {
+    if (!video.src) return;
+    if (heroVisible && !document.hidden && !reducedMotion.matches) {
+      var playing = video.play();
+      if (playing) playing.catch(function () { /* autoplay blocked: poster stays */ });
+    } else {
+      video.pause();
+    }
+  }
+
+  function loadVideo() {
+    if (video.src || reducedMotion.matches || saveData) return;
+    var small = window.matchMedia("(max-width: 767px)").matches;
+    var src = (small && video.dataset.srcMobile) || video.dataset.src;
+    if (!src) return;
+    video.muted = true;
+    video.src = src;
+    syncVideo();
+  }
+
+  // Wait for the page to finish loading so the video never delays first paint
+  if (document.readyState === "complete") loadVideo();
+  else window.addEventListener("load", loadVideo);
+  document.addEventListener("visibilitychange", syncVideo);
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener("change", function () { loadVideo(); syncVideo(); });
+  }
+
+  /* ---------- YouTube channel button ---------- */
+  var channel = parseUrl(CONFIG.youtubeUrl);
+  if (channel && /(^|\.)(youtube\.com|youtu\.be)$/.test(channel.hostname)) {
+    openInNewTab($("youtube-link"), channel.href);
+    $("youtube-item").hidden = false;
+  }
+
+  /* ---------- Showreel ---------- */
+  function embedUrl(url) {
+    var host = url.hostname.replace(/^(www|m)\./, "");
+    var parts = url.pathname.split("/").filter(Boolean);
+    var id;
+
+    if (host === "youtu.be") id = parts[0];
+    else if (host === "youtube.com") {
+      id = url.searchParams.get("v") ||
+           (/^(shorts|embed|live)$/.test(parts[0]) ? parts[1] : null);
+    }
+    if (id && /^[\w-]{11}$/.test(id)) {
+      return "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1" +
+             "&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    }
+
+    if (host === "vimeo.com" || host === "player.vimeo.com") {
+      var i = parts.findIndex(function (p) { return /^\d+$/.test(p); });
+      if (i > -1) {
+        // Unlisted Vimeo videos carry a privacy hash after the ID
+        var hash = url.searchParams.get("h") || parts[i + 1];
+        return "https://player.vimeo.com/video/" + parts[i] + "?autoplay=1" +
+               (hash && /^\w+$/.test(hash) ? "&h=" + hash : "");
+      }
+    }
+    return null;
+  }
+
+  var reel = $("reel");
+  var modal = $("modal");
+  var frame = $("modal-frame");
+  // The link is taken from the card itself; a local MP4 plays in the same pop-up
+  var isFile = /\.mp4$/i.test(reel.getAttribute("href"));
+  var showreel = isFile ? new URL(reel.href) : parseUrl(reel.href);
+
+  if (showreel) {
+    var embed = isFile ? showreel.href : embedUrl(showreel);
+
+    // Unsupported links, or very old browsers, simply open in a new tab
+    if (embed && typeof modal.showModal === "function") {
+      openInNewTab($("modal-out"), showreel.href);
+      reel.setAttribute("role", "button");
+      reel.setAttribute("aria-haspopup", "dialog");
+
+      var player = null;
+      var handshake;
+      var endCard = $("reel-end");
+
+      function removePlayer() {
+        clearInterval(handshake);
+        if (player) player.remove(); // stops playback
+        player = null;
+      }
+
+      // Replace the finished player with the end card
+      function showEnd() {
+        if (!player) return;
+        removePlayer();
+        if (!avatar.hidden) $("reel-end-photo").src = avatar.src;
+        $("reel-end-photo").hidden = avatar.hidden;
+        endCard.hidden = false;
+        $("reel-again").focus();
+      }
+
+      // YouTube reports its state only after the page says it is listening
+      function listenToPlayer() {
+        var tries = 0;
+        handshake = setInterval(function () {
+          if (!player || ++tries > 40) return clearInterval(handshake);
+          player.contentWindow.postMessage(
+            JSON.stringify({ event: "listening", id: "showreel", channel: "widget" }),
+            new URL(embed).origin
+          );
+        }, 250);
+      }
+
+      window.addEventListener("message", function (event) {
+        if (!player || isFile || event.source !== player.contentWindow) return;
+        if (event.origin !== new URL(embed).origin) return;
+        var data;
+        try { data = JSON.parse(event.data); } catch (e) { return; }
+        if (!data) return;
+        clearInterval(handshake);
+        var state = data.event === "onStateChange" ? data.info : data.info && data.info.playerState;
+        if (state === 0) showEnd(); // 0 = ended
+      });
+
+      function play() {
+        endCard.hidden = true;
+        player = document.createElement(isFile ? "video" : "iframe");
+        player.src = embed;
+        player.title = "Sheva.fpv showreel";
+        if (isFile) {
+          player.controls = true;
+          player.autoplay = true;
+          player.playsInline = true;
+          player.addEventListener("ended", showEnd);
+        } else {
+          player.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+          player.allowFullscreen = true;
+          player.referrerPolicy = "strict-origin-when-cross-origin";
+        }
+        frame.appendChild(player);
+        if (/youtube/.test(embed)) listenToPlayer();
+      }
+
+      $("reel-again").addEventListener("click", function () {
+        play();
+        $("modal-close").focus();
+      });
+
+      reel.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        play();
+        document.documentElement.classList.add("modal-open");
+        video.pause();
+        modal.showModal(); // native focus containment and Escape support
+        $("modal-close").focus();
+      });
+
+      reel.addEventListener("keydown", function (event) {
+        if (event.key === " ") { event.preventDefault(); reel.click(); }
+      });
+
+      $("modal-close").addEventListener("click", function () { modal.close(); });
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal) modal.close();
+      });
+      modal.addEventListener("close", function () {
+        removePlayer();
+        endCard.hidden = true;
+        document.documentElement.classList.remove("modal-open");
+        reel.focus({ preventScroll: true });
+        syncVideo();
+      });
+    }
+  }
+
+  /* ---------- Copy email ---------- */
+  var toast = $("toast");
+  var toastTimer;
+  function notify(message) {
+    clearTimeout(toastTimer);
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    toastTimer = setTimeout(function () { toast.classList.remove("is-visible"); }, 2600);
+  }
+
+  function legacyCopy(text) {
+    var field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;opacity:0;top:0";
+    document.body.appendChild(field);
+    field.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    field.remove();
+    return ok;
+  }
+
+  var copyButton = $("copy-email");
+  copyButton.hidden = false; // only shown when JavaScript can make it work
+  copyButton.addEventListener("click", function () {
+    var link = $("email");
+    var address = link.getAttribute("href").replace("mailto:", "");
+
+    function fallback() {
+      var ok = legacyCopy(address);
+      copyButton.focus({ preventScroll: true });
+      if (ok) return notify("Email copied!");
+      // Last resort: select the address so it can be copied by hand
+      var range = document.createRange();
+      range.selectNodeContents(link);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      notify("Couldn’t copy. The address is selected, copy it manually.");
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(address).then(function () { notify("Email copied!"); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* ---------- Scroll reveal and video pause ---------- */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      heroVisible = entries[0].isIntersecting;
+      if (!modal.open) syncVideo();
+    }).observe(document.querySelector(".hero"));
+
+    if (!reducedMotion.matches) {
+      var revealer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          revealer.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px" });
+
+      // Only hide sections that are still below the screen, so nothing flickers
+      document.querySelectorAll("main > section").forEach(function (section) {
+        if (section.getBoundingClientRect().top < window.innerHeight) return;
+        section.classList.add("reveal");
+        revealer.observe(section);
+        section.addEventListener("focusin", function () { section.classList.add("is-in"); });
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
